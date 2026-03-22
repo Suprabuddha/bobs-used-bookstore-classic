@@ -756,4 +756,10 @@
   </Target>
   <Target Name="AfterBuild">
   </Target> -->
+  <Target Name="CopyRoslynToProjectRoot" AfterTargets="Build">
+    <ItemGroup>
+      <RoslynFiles Include="..\..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\tools\Roslyn-4.1.0\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RoslynFiles)" DestinationFolder="$(ProjectDir)roslyn" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
